@@ -340,7 +340,7 @@ The high colour mode provides a 128-bit bitfield that can be used for per-line p
 
 | Address range       | Name                     | Access | Size    | Description           |
 |---------------------|--------------------------|--------|---------|-----------------------|
-| `$c08040`–`$c0804F` | HIGH_COLOUR_BITFIELD     | rw     | 16 bytes| Per-scanline bitfield |
+| `$c08030`–`$c0803F` | HIGH_COLOUR_BITFIELD     | rw     | 16 bytes| Per-scanline bitfield |
 
 **Enable high colour mode (C):**
 ```c
@@ -348,7 +348,7 @@ The high colour mode provides a 128-bit bitfield that can be used for per-line p
 MMIO_REG8(0x8000A3) = 0x01;
 
 // Set bitfield for first 16 scanlines
-uint8_t *bf = (uint8_t*)0xc08040;
+uint8_t *bf = (uint8_t*)0xc08030;
 for (int i = 0; i < 16; i++) {
     bf[i] = 0xFF;  // Set all 8 bits for this scanline group
 }
@@ -360,7 +360,7 @@ The secondary palette provides an additional palette layer that can be applied a
 
 | Address range      | Name                      | Access | Size    | Description                  |
 |---------------------|--------------------------|--------|---------|------------------------------|
-| `$c08030`–`$c0803F` | SECONDARY_PALETTE        | rw     | 16 bytes| 16 secondary palette entries |
+| `$c08020`–`$c0802F` | SECONDARY_PALETTE        | rw     | 16 bytes| 16 secondary palette entries |
 
 **Secondary palette format:** Each byte is a 5-bit system color index (bits [4:0]). Bit 7 is unused.
 
@@ -368,7 +368,7 @@ The secondary palette provides an additional palette layer that can be applied a
 ```c
 // Map PICO-8 color `slot` to system color `sys_color` (0–31)
 uint8_t val = sys_color & 0x1F;  // 5-bit color index
-*((volatile uint8_t*)(0xc08030 + slot)) = val;
+*((volatile uint8_t*)(0xc08020 + slot)) = val;
 ```
 
 ---
