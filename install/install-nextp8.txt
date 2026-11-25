@@ -109,7 +109,6 @@
 1100 DATA 16
 1110 DATA "machines/nextp8/loader.bin"
 1120 DATA "machines/nextp8/nextp8.bin"
-1130 DATA "machines/nextp8/core.bit"
 1140 DATA "machines/nextp8/core3.bit"
 1150 DATA "machines/nextp8/core.cfg"
 1160 DATA "machines/nextp8/core.nxi"
