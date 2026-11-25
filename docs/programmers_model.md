@@ -21,7 +21,7 @@ The nextp8 FPGA image comprises a 68010 (m68k) compatible CPU with a set of memo
 ### 2.1 CPU
 
 - **Architecture:** 68010 (m68k), 32-bit registers, 16-bit data bus, big-endian.
-- **Clock:** ~40 MHz (mclk). Bus cycles take 1 clock for SRAM, 3 clocks for MMIO/BRAM reads.
+- **Clock:** 39.394 MHz (mclk). Bus cycles take 1 clock for SRAM, 3 clocks for MMIO/BRAM reads.
 - **Interrupt model:** Autovectored interrupts. IPL lines directly encode the interrupt level. Currently only Level 2 (VBlank) is used.
 - **Vector table:** 256 entries × 4 bytes at address `$000000`. Vector 0 = initial SSP, vector 1 = initial PC, vectors 25–31 = autovector levels 1–7.
 
