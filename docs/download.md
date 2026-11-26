@@ -3,6 +3,15 @@ Download
 
 nextp8 will be available for download soon!
 
+Known Issues
+------------
+
+Known issues in this release:
+
+* nextp8 is slower than PICO-8 on desktop/laptop. Many carts will skip frames. Some carts will not work at all.
+* VGA output is untested.
+* Wi-fi configuration, and therefore BBS download, is broken with the ESP firmware shipped with the KS3. This will be fixed in a later nextp8 release. Some carts use the BBS to download levels - these will also not work.
+
 Installation
 ------------
 

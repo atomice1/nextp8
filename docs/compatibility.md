@@ -21,7 +21,7 @@ Features
 Limitations
 -----------
 
-* nextp8 is **much slower** than PICO-8. This is a fundamental limitation of running on a platform designed to run hardware over two decades older that PICO-8.
+* nextp8 is slower than PICO-8 on desktop/laptop. Many carts will skip frames. Some carts will not work at all.
 * The SFX instruments are approximations.
 * The circle and oval drawing algorithm is not pixel perfect.
 * Heap fragmentation may cause some carts to exhaust the Next's physical memory ("out of memory" error).
