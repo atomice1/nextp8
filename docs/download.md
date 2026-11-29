@@ -1,14 +1,14 @@
 Download
 ========
 
-nextp8 will be available for download soon!
+[Latest Releases](https://github.com/atomice1/nextp8/releases)
 
 Known Issues
 ------------
 
 Known issues in this release:
 
-* nextp8 is slower than PICO-8 on desktop/laptop. Many carts will skip frames. Some carts will not work at all.
+* nextp8 is slower than PICO-8 on desktop/laptop. Many carts will skip frames. Carts that use space-saving techniques such as parens-8 will run very slowly. Some carts will not work at all. Future releases will hopefully improve the performance.
 * VGA output is untested.
 
 Installation
