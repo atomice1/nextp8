@@ -58,10 +58,8 @@
 565 REM Get current directory and strip trailing spaces
 570 DIM tmp$(255):OPEN #2,"v>tmp$":PWD #2:CLOSE #2
 590 LET source$=tmp$[>]
-595 REM Strip trailing slash from drive root
-600 LET realsource$=source$
-605 IF LEN source$ = 3 THEN LET realsource$ = realsource$(1 TO 2)
-610 PROC checkfile(realsource$ + "/machines/nextp8/core.cfg") TO result
+595 REM Strip trailing slash from current directory
+610 PROC checkfile(source$ + "machines/nextp8/core.cfg") TO result
 620 IF result = 0
 630 PRINT "ERROR: Source files not found"
 640 PRINT "Run installer-nextp8.bas from the installer directory"
@@ -91,7 +89,7 @@
 920 READ filepath$
 930 IF filepath$ = "" THEN GOTO @copydone
 940 PRINT filepath$
-950 COPY realsource$+"/"+filepath$ TO target$+"/"+filepath$
+950 COPY source$+filepath$ TO target$+"/"+filepath$
 960 NEXT i
 970 @copydone
 990 PRINT "Files installed successfully!"
@@ -106,7 +104,7 @@
 1070 DATA "docs/extracores"
 1080 DATA "docs/licenses"
 1090 DATA "docs/licenses/nextp8"
-1100 DATA 16
+1100 DATA 15
 1110 DATA "machines/nextp8/loader.bin"
 1120 DATA "machines/nextp8/nextp8.bin"
 1140 DATA "machines/nextp8/core3.bit"
@@ -114,8 +112,6 @@
 1160 DATA "machines/nextp8/core.nxi"
 1170 DATA "machines/nextp8/carts/welcome.p8"
 1180 DATA "machines/nextp8/carts/snake.p8"
-1190 DATA "machines/nextp8/carts/bricks.p8"
-1200 DATA "machines/nextp8/carts/runner.p8"
 1210 DATA "docs/guides/nextp8.gde"
 1220 DATA "docs/extracores/nextp8.txt"
 1230 DATA "docs/licenses/nextp8-license.md"
