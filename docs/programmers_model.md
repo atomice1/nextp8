@@ -4,7 +4,7 @@
 
 This document describes the hardware programmer's model for the nextp8 platform — a PICO-8 compatible FPGA core for the ZX Spectrum Next.
 
-The nextp8 FPGA image comprises a 68010 (m68k) compatible CPU with a set of memory-mapped peripherals. All peripheral registers are accessed via memory-mapped I/O (MMIO). There are no I/O port instructions.
+The nextp8 FPGA image comprises a 68020 (m68k) compatible CPU with a set of memory-mapped peripherals. All peripheral registers are accessed via memory-mapped I/O (MMIO). There are no I/O port instructions.
 
 ### 1.1 Conventions
 
@@ -20,8 +20,10 @@ The nextp8 FPGA image comprises a 68010 (m68k) compatible CPU with a set of memo
 
 ### 2.1 CPU
 
-- **Architecture:** 68010 (m68k), 32-bit registers, 16-bit data bus, big-endian.
-- **Clock:** 39.394 MHz (mclk). Bus cycles take 1 clock for SRAM, 3 clocks for MMIO/BRAM reads.
+- **Architecture:** 68020 (m68k), 32-bit registers, 16-bit data bus, big-endian. The CPU is TG68K configured as a 68020: it has the 68020 integer instruction set, including 32-bit `MULU.L`/`MULS.L` (with 64-bit results), `DIVU.L`/`DIVS.L` (including 64/32-bit), bit field instructions (`BFEXTU`, `BFINS`, ...), `EXTB.L`, `CHK.L`, `LINK.L`, `Bcc.L` and the 68020 addressing modes (scaled index, memory indirect). There is no FPU, MMU or cache. Compile with `-m68020 -msoft-float -mstrict-align`: on its own, `-m68020` makes GCC emit 68881 floating-point instructions, and `-mstrict-align` keeps word and long accesses aligned.
+- **Exceptions:** The vector base register (VBR) and MOVEC are supported (SFC, DFC, USP, VBR; CACR, CAAR, MSP and ISP are accepted, but there is no cache and no separate master stack). Most exceptions push a format 0 (4-word) frame; divide-by-zero, CHK, TRAPV and trace push a format 2 (6-word) frame, as on a 68020. The saved SR and PC are at the same offsets in both.
+- **Bus accesses:** CLR, Scc and MOVE from SR/CCR write their memory destination without reading it first, as on a 68020 (a 68000 reads it), so writing zero to a register with `clr` does not trigger a read of it. Read-modify-write instructions (`ADDQ`, `NEG`, `BSET`, ...) read their destination, as on any 68000-family CPU.
+- **Clock:** 41.935 MHz (mclk). Bus cycles take 1 clock for SRAM, 3 clocks for MMIO/BRAM reads.
 - **Interrupt model:** Autovectored interrupts. IPL lines directly encode the interrupt level. Currently only Level 2 (VBlank) is used.
 - **Vector table:** 256 entries × 4 bytes at address `$000000`. Vector 0 = initial SSP, vector 1 = initial PC, vectors 25–31 = autovector levels 1–7.
 

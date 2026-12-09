@@ -8,7 +8,7 @@ A: This is a PICO-8 *compatible* core. It is not an official PICO-8 build and is
 A: No, nextp8 is a custom core and cannot be run from NextZXOS.
 
 **Q: Does nextp8 use the Z80N?**
-A: No, nextp8 is a custom core with a 68010-compatible CPU.
+A: No, nextp8 is a custom core with a 68020-compatible CPU.
 
 **Q: Will nextp8 work with KS1 (issue 2) and KS2 (issue 4) boards?**
 A: No, I'm sorry but these boards do not have enough SRAM and the FPGAs are too small.
