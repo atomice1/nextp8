@@ -6,9 +6,7 @@ Download
 Known Issues
 ------------
 
-Known issues in this release:
-
-* nextp8 is slower than PICO-8 on desktop/laptop. Many carts will skip frames. Carts that use space-saving techniques such as parens-8 will run very slowly. Some carts will not work at all. Future releases will hopefully improve the performance.
+* nextp8 is slower than PICO-8 on desktop/laptop.
 * VGA output is untested.
 
 Installation
