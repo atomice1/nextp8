@@ -12,6 +12,12 @@
 120 STOP
 130 ENDPROC
 
+132 DEFPROC abort()
+133 PRINT "Press any key to exit"
+135 NEXT #0 TO k
+136 ERASE
+137 ENDPROC
+
 140 DEFPROC checkfile(filename$)
 150 ON ERROR CLOSE #4: ENDPROC =0
 160 CLOSE #4
@@ -53,31 +59,45 @@
 510 ENDIF
 530 PRINT "ERROR: No TBBLUE.FW found"
 540 PRINT "Target drive must have NextZXOS installed"
-550 PROC reset()
+550 PROC abort()
 560 @targetfound
 565 REM Get current directory and strip trailing spaces
 570 DIM tmp$(255):OPEN #2,"v>tmp$":PWD #2:CLOSE #2
 590 LET source$=tmp$[>]
 595 REM Strip trailing slash from current directory
-610 PROC checkfile(source$ + "machines/nextp8/core.cfg") TO result
+600 REM Refuse to run from the nextp8 source tree
+601 PROC checkfile(source$ + "install-nextp8.txt") TO result
+602 IF result = 1
+603 PRINT "ERROR: Can't install from the   nextp8 source tree."
+604 PRINT "Download the release file       nextp8_hw_X_sw_Y.zip, extract itand run install-nextp8.bas from there."
+609 PROC abort()
+610 ENDIF
+611 PROC checkfile(source$ + "machines/nextp8/core.cfg") TO result
 620 IF result = 0
 630 PRINT "ERROR: Source files not found"
 640 PRINT "Run installer-nextp8.bas from the installer directory"
-650 PROC reset()
+650 PROC abort()
 660 ENDIF
-670 PRINT "Source path:  ";:INVERSE 1:PRINT source$:INVERSE 0
+661 REM Source and target must be different
+662 LET d$=source$( TO 2)
+664 IF d$ = target$ AND LEN source$ <= 3
+665 PRINT "ERROR: Source and target are thesame (";source$;")"
+666 PRINT "Extract the release zip to      another directory or to the     other drive and run the         installer from there."
+670 PROC abort()
+671 ENDIF
+672 PRINT "Source path:  ";:INVERSE 1:PRINT source$:INVERSE 0
 680 PRINT "Target drive: ";:INVERSE 1:PRINT target$:INVERSE 0
 700 PRINT "Install nextp8 distribution     files?"
 710 PRINT "Press Y to confirm, any other   key to abort..."
 720 NEXT #0 TO k
-730 IF k <> CODE "Y" AND k <> CODE "y" THEN PROC reset()
+730 IF k <> CODE "Y" AND k <> CODE "y" THEN PROC abort()
 740 REM Check if already installed
 750 PROC checkfile(target$+"/machines/nextp8/core.cfg") TO result
 760 IF result = 1
 770 PRINT "nextp8 is already installed on  ";target$
 780 PRINT "Press Y to confirm overwrite,   any other key to abort..."
 790 NEXT #0 TO k
-800 IF k <> CODE "Y" AND k <> CODE "y" THEN PROC reset()
+800 IF k <> CODE "Y" AND k <> CODE "y" THEN PROC abort()
 810 ENDIF
 830 PRINT "Creating directory structure..."
 840 PROC createdirs()
